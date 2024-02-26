@@ -18,6 +18,23 @@ function App() {
         >
           Grammer check
         </a>
+        <a
+          className="App-link"
+          href="https://www.base64decode.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Base64 Decode
+        </a>
+        <a
+          className="App-link"
+          href="https://webqr.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Webqr.com
+        </a>
+        
       </body>
     </div>
   );
