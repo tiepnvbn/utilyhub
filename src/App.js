@@ -5,19 +5,22 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
+        {/* <img src={logo} className="App-logo" alt="logo" /> */}
+      <h3 style={{textAlign: 'left'}}>UtilyHub</h3>
+      </header>
+      <body>
+        <p style={{ width: "50%", textAlign: 'center', margin: 'auto' }}>
+          Welcome to UtilyHub! We are a website providing useful applications and tools to help you enhance productivity and efficiency in your daily work. Here, you can find a variety of applications, from task management to note-taking and time management. Explore and experience today for more detailed information!
         </p>
         <a
           className="App-link"
-          href="https://reactjs.org"
+          href="https://quillbot.com/grammar-check"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Learn React
+          Grammer check
         </a>
-      </header>
+      </body>
     </div>
   );
 }
