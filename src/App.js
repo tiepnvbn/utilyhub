@@ -35,6 +35,14 @@ function App() {
           >
             Web QR
           </a></li>
+          <li><a
+            className="App-link"
+            href="https://w2g.tv/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch2gether
+          </a></li>
         </ul>
       </body>
     </div>
