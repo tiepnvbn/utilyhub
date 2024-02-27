@@ -47,7 +47,7 @@ function App() {
         </ul>
         <footer>
     Made with love ❤ tiepnvbn@gmail.com
-<br>
+<br/>
             Something cool is coming soon!
 </footer>      
       </body>
