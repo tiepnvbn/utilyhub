@@ -9,7 +9,6 @@ function App() {
       <body>
         <p style={{ width: "50%", textAlign: 'center', margin: 'auto' }}>
           Welcome to UtilyHub! We are a website providing useful applications and tools to help you enhance productivity and efficiency in your daily work. Here, you can find a variety of applications, from task management to note-taking and time management. Explore and experience today for more detailed information!
-            
         </p>
         <ul>
           <li><a
@@ -46,10 +45,10 @@ function App() {
           </a></li>
         </ul>
         <footer>
-    Made with love ❤ tiepnvbn@gmail.com
-<br/>
-            Something cool is coming soon!
-</footer>      
+          Made with love ❤ tiepnvbn@gmail.com
+          <br />
+          Something cool is coming soon!
+        </footer>
       </body>
     </div>
   );
