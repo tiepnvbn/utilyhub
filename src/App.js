@@ -5,8 +5,6 @@ function App() {
     <div className="App">
       <header className="App-header">
         <h3 style={{ textAlign: 'left' }}>UtilyHub</h3>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8573357114139433"
-     crossorigin="anonymous"></script>
       </header>
       <body>
         <p style={{ width: "50%", textAlign: 'center', margin: 'auto' }}>
