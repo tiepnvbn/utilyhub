@@ -9,3 +9,7 @@ export const CONTACT_EMAIL = 'tiepnvbn@gmail.com';
 
 export const addAppUrl = (subject) =>
   `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+
+// The hub's site key from https://onlinecount.vercel.app. It is public: every
+// visitor's browser sends it. While it is empty, no count is shown.
+export const ONLINECOUNT_SITE_KEY = '';

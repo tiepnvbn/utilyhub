@@ -49,7 +49,7 @@ const en = {
     text: 'This page does not exist or has moved.',
     link: 'See all apps',
   },
-  footer: { madeBy: 'Made with love by' },
+  footer: { madeBy: 'Made with love by', online: 'online', total: 'visits' },
   addAppSubject: 'Add my app to UtilyHub',
 };
 

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getApps, getMessages, localePath } from '../i18n';
 import { CONTACT_EMAIL, addAppUrl } from '../site';
 import Logo from './Logo';
+import VisitorCount from './VisitorCount';
 
 const linkClass = 'inline-flex min-h-[44px] items-center underline-offset-4 hover:underline';
 
@@ -19,6 +20,7 @@ export default function Footer({ lang }) {
               {CONTACT_EMAIL}
             </a>
           </p>
+          <VisitorCount t={t.footer} />
         </div>
         <nav aria-label={t.nav.apps}>
           <h2 className="font-bold">{t.nav.apps}</h2>

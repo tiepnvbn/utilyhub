@@ -49,7 +49,7 @@ const vi = {
     text: 'Trang này không tồn tại hoặc đã được chuyển đi.',
     link: 'Xem tất cả ứng dụng',
   },
-  footer: { madeBy: 'Làm bằng cả tấm lòng bởi' },
+  footer: { madeBy: 'Làm bằng cả tấm lòng bởi', online: 'đang online', total: 'lượt truy cập' },
   addAppSubject: 'Thêm app của tôi vào UtilyHub',
 };
 
