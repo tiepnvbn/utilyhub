@@ -1,5 +1,6 @@
+'use client';
+
 import React, { useState } from 'react';
-import './PasswordGenerator.css';
 
 const PasswordGenerator = () => {
   const [password, setPassword] = useState('');
@@ -16,7 +17,7 @@ const PasswordGenerator = () => {
     symbol: () => '!@#$%^&*(){}[]=<>/,.'[Math.floor(Math.random() * 20)],
   };
 
-  // eslint-disable-next-line
+   
   const generatePassword = () => {
     const typesCount = hasLower + hasUpper + hasNumber + hasSymbol;
     if (typesCount === 0) return '';
@@ -29,9 +30,9 @@ const PasswordGenerator = () => {
     ].filter((item) => Object.values(item)[0]);
     
     let tempPassword = ''; // Use a local variable to build the password
-    // eslint-disable-next-line
+     
     for (let i = 0; i < length; i += typesCount) {
-      // eslint-disable-next-line
+       
       typesArr.forEach((type) => {
         const funcName = Object.keys(type)[0];
         tempPassword += randomFunc[funcName]();
