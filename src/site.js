@@ -7,4 +7,5 @@ export const SITE_URL = `https://${host}`;
 
 export const CONTACT_EMAIL = 'tiepnvbn@gmail.com';
 
-export const ADD_APP_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Add my app to UtilyHub')}`;
+export const addAppUrl = (subject) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;

@@ -3,17 +3,17 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import apps from '../apps';
-import { ADD_APP_URL } from '../site';
+import { localePath, splitPath } from '../i18n';
+import LanguageSwitch from './LanguageSwitch';
 import Logo from './Logo';
 
 const linkClass =
   'flex min-h-[44px] items-center rounded-lg px-3 font-semibold underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-[3px]';
 
-export default function Header() {
+export default function Header({ lang, t, apps, addAppUrl }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const current = (path) => (pathname === path ? 'page' : undefined);
+  const { path: here } = splitPath(usePathname());
+  const current = (path) => (here === path ? 'page' : undefined);
   const close = () => setOpen(false);
 
   return (
@@ -22,19 +22,24 @@ export default function Header() {
       onKeyDown={(event) => event.key === 'Escape' && close()}
     >
       <div className="gutter flex h-[68px] items-center justify-between">
-        <Link href="/" aria-label="UtilyHub home" onClick={close}>
+        <Link href={localePath(lang, '/')} aria-label={t.home} onClick={close}>
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-2 md:flex">
-          <Link className={linkClass} href="/#apps">Apps</Link>
+        <LanguageSwitch
+          lang={lang}
+          label={t.language}
+          className="ml-auto mr-2 max-[339px]:hidden md:order-last md:ml-3 md:mr-0"
+        />
+        <nav aria-label={t.main} className="ml-auto hidden items-center md:flex lg:gap-2">
+          <Link className={linkClass} href={`${localePath(lang, '/')}#apps`}>{t.apps}</Link>
           <Link
             className={linkClass}
-            href="/password-generator"
+            href={localePath(lang, '/password-generator')}
             aria-current={current('/password-generator')}
           >
-            Password generator
+            {t.password}
           </Link>
-          <a className="btn-ink ml-2" href={ADD_APP_URL}>Add your app</a>
+          <a className="btn-ink ml-2" href={addAppUrl}>{t.addApp}</a>
         </nav>
         <button
           type="button"
@@ -43,13 +48,13 @@ export default function Header() {
           aria-controls="menu"
           onClick={() => setOpen(!open)}
         >
-          {open ? 'Close' : 'Menu'}
+          {open ? t.close : t.menu}
         </button>
       </div>
 
       <nav
         id="menu"
-        aria-label="Menu"
+        aria-label={t.menu}
         hidden={!open}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto border-b-4 border-ink bg-paper md:hidden"
       >
@@ -58,7 +63,7 @@ export default function Header() {
             {apps.map(({ slug, name, color }) => (
               <li key={slug} className="border-b border-line">
                 <Link
-                  href={`/apps/${slug}`}
+                  href={localePath(lang, `/apps/${slug}`)}
                   aria-current={current(`/apps/${slug}`)}
                   onClick={close}
                   className="flex min-h-[52px] items-center gap-3 text-lg font-semibold"
@@ -70,17 +75,18 @@ export default function Header() {
             ))}
             <li>
               <Link
-                href="/password-generator"
+                href={localePath(lang, '/password-generator')}
                 aria-current={current('/password-generator')}
                 onClick={close}
                 className="flex min-h-[52px] items-center gap-3 text-lg font-semibold"
               >
                 <span className="h-5 w-5 rounded bg-accent" />
-                Password generator
+                {t.password}
               </Link>
             </li>
           </ul>
-          <a className="btn-ink mt-3 w-full" href={ADD_APP_URL}>Add your app</a>
+          <LanguageSwitch full lang={lang} label={t.language} className="mt-2 gap-4" />
+          <a className="btn-ink mt-3 w-full" href={addAppUrl}>{t.addApp}</a>
         </div>
       </nav>
     </header>

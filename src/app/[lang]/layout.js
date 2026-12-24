@@ -1,8 +1,9 @@
 import { Be_Vietnam_Pro, Dela_Gothic_One } from 'next/font/google';
-import Footer from '../components/Footer';
-import Header from '../components/Header';
-import { SITE_URL } from '../site';
-import './globals.css';
+import Footer from '../../components/Footer';
+import Header from '../../components/Header';
+import { LOCALES, getApps, getMessages } from '../../i18n';
+import { SITE_URL, addAppUrl } from '../../site';
+import '../globals.css';
 
 // Both fonts cover Vietnamese, for names such as "cờ tướng".
 const sign = Dela_Gothic_One({
@@ -16,13 +17,23 @@ const body = Be_Vietnam_Pro({
   variable: '--font-body',
 });
 
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: 'UtilyHub', template: '%s | UtilyHub' },
-  description: 'A hub of free apps, games and small tools.',
-  openGraph: { siteName: 'UtilyHub', images: '/og.png' },
-  manifest: '/manifest.json',
-};
+// src/proxy.js puts every visitor on one of these.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(LOCALES).map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: 'UtilyHub', template: '%s | UtilyHub' },
+    description: getMessages(lang).description,
+    openGraph: { siteName: 'UtilyHub', locale: lang, images: `/og-${lang}.png` },
+    manifest: '/manifest.json',
+  };
+}
 
 export const viewport = {
   themeColor: [
@@ -43,16 +54,20 @@ var _wau = _wau || []; _wau.push(["colored", "sd23m72cgz", "vph", "dd7e6b000000"
 })(document.currentScript);
 `;
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children, params }) {
+  const { lang } = await params;
+  const t = getMessages(lang);
+  const apps = getApps(lang).map(({ slug, name, color }) => ({ slug, name, color }));
+
   return (
-    <html lang="en" className={`${sign.variable} ${body.variable}`}>
+    <html lang={lang} className={`${sign.variable} ${body.variable}`}>
       <head>
         <script id="_wauvph" dangerouslySetInnerHTML={{ __html: counterScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <Header />
+        <Header lang={lang} t={t.nav} apps={apps} addAppUrl={addAppUrl(t.addAppSubject)} />
         {children}
-        <Footer />
+        <Footer lang={lang} />
       </body>
     </html>
   );

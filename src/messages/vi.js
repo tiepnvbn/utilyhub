@@ -1,0 +1,56 @@
+const vi = {
+  description: 'Nơi tập hợp các ứng dụng, trò chơi và công cụ nhỏ miễn phí.',
+  nav: {
+    home: 'Trang chủ UtilyHub',
+    main: 'Menu chính',
+    language: 'Ngôn ngữ',
+    menu: 'Menu',
+    close: 'Đóng',
+    apps: 'Ứng dụng',
+    more: 'Xem thêm',
+    password: 'Tạo mật khẩu',
+    addApp: 'Thêm app của bạn',
+  },
+  home: {
+    title: 'Ứng dụng, trò chơi và công cụ miễn phí',
+    intro: 'Bấm vào một cửa tiệm để mở ứng dụng.',
+    details: 'Chi tiết',
+    about: (name) => `Giới thiệu ${name}`,
+    plotSign: 'Chờ app của bạn',
+    plotText: 'Bạn làm ra thứ gì hữu ích hay thú vị? Gửi link để mở tiệm tiếp theo ở đây.',
+    passwordTitle: 'Cần một mật khẩu?',
+  },
+  app: {
+    open: (name) => `Mở ${name}`,
+    highlights: 'Có gì bên trong',
+    others: 'Tiệm bên cạnh',
+  },
+  password: {
+    title: 'Tạo mật khẩu',
+    description: 'Tạo mật khẩu ngẫu nhiên với độ dài và loại ký tự bạn chọn.',
+    intro: 'Chọn độ dài và loại ký tự. Mật khẩu được tạo ngay trên trình duyệt của bạn và không gửi đi đâu cả.',
+    advice: 'Hãy dùng mật khẩu khác nhau cho mỗi tài khoản và lưu trong trình quản lý mật khẩu.',
+    form: {
+      password: 'Mật khẩu',
+      copy: 'Sao chép',
+      copied: 'Đã sao chép',
+      copyFailed: 'Không sao chép được. Bạn hãy bôi đen mật khẩu rồi tự sao chép.',
+      renew: 'Tạo lại',
+      length: 'Độ dài',
+      characters: 'Loại ký tự',
+      uppercase: 'Chữ hoa',
+      lowercase: 'Chữ thường',
+      numbers: 'Chữ số',
+      symbols: 'Ký hiệu',
+    },
+  },
+  notFound: {
+    title: 'Không tìm thấy trang',
+    text: 'Trang này không tồn tại hoặc đã được chuyển đi.',
+    link: 'Xem tất cả ứng dụng',
+  },
+  footer: { madeBy: 'Làm bằng cả tấm lòng bởi' },
+  addAppSubject: 'Thêm app của tôi vào UtilyHub',
+};
+
+export default vi;
