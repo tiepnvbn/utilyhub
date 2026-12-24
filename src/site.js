@@ -4,3 +4,8 @@
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'utilyhub.com';
 
 export const SITE_URL = `https://${host}`;
+
+export const CONTACT_EMAIL = 'tiepnvbn@gmail.com';
+
+export const addAppUrl = (subject) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;

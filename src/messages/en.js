@@ -1,0 +1,56 @@
+const en = {
+  description: 'A hub of free apps, games and small tools.',
+  nav: {
+    home: 'UtilyHub home',
+    main: 'Main',
+    language: 'Language',
+    menu: 'Menu',
+    close: 'Close',
+    apps: 'Apps',
+    more: 'More',
+    password: 'Password generator',
+    addApp: 'Add your app',
+  },
+  home: {
+    title: 'Free apps, games and small tools',
+    intro: 'Pick a shop to open the app.',
+    details: 'Details',
+    about: (name) => `About ${name}`,
+    plotSign: 'Your app here',
+    plotText: 'Made something useful or fun? Send a link and it can open here next.',
+    passwordTitle: 'Need a password?',
+  },
+  app: {
+    open: (name) => `Open ${name}`,
+    highlights: 'What you get',
+    others: 'Next door',
+  },
+  password: {
+    title: 'Password generator',
+    description: 'Generate a random password with the length and characters you choose.',
+    intro: 'Choose the length and characters. It is made in your browser and never sent anywhere.',
+    advice: 'Use a different password for every account, and keep them in a password manager.',
+    form: {
+      password: 'Password',
+      copy: 'Copy',
+      copied: 'Copied',
+      copyFailed: 'Could not copy. Select the password and copy it yourself.',
+      renew: 'New password',
+      length: 'Length',
+      characters: 'Characters to use',
+      uppercase: 'Uppercase',
+      lowercase: 'Lowercase',
+      numbers: 'Numbers',
+      symbols: 'Symbols',
+    },
+  },
+  notFound: {
+    title: 'Page not found',
+    text: 'This page does not exist or has moved.',
+    link: 'See all apps',
+  },
+  footer: { madeBy: 'Made with love by' },
+  addAppSubject: 'Add my app to UtilyHub',
+};
+
+export default en;
