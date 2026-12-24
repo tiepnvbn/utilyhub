@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
+import apps from './apps';
 
-test('renders learn react link', () => {
+test('home page links to every app', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  apps.forEach(({ name, url }) => {
+    const link = screen.getByRole('heading', { name }).closest('a');
+    expect(link).toHaveAttribute('href', url);
+  });
 });

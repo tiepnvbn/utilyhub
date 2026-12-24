@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import './App.css';
+import Home from './pages/home/Home';
 import PasswordGenerator from './pages/password-generator/PasswordGenerator';
 
 function App() {
@@ -15,16 +16,7 @@ function App() {
           </nav>
         </header>
         <Routes>
-          <Route
-            path="/"
-            element={
-              <div>
-                <p style={{ width: '50%', textAlign: 'center', margin: 'auto' }}>
-                  Welcome to UtilyHub! Explore our tools to enhance productivity.
-                </p>
-              </div>
-            }
-          />
+          <Route path="/" element={<Home />} />
           <Route path="/password-generator" element={<PasswordGenerator />} />
         </Routes>
         <footer>
