@@ -6,16 +6,13 @@
   color-scheme: light dark;
   --sky: #8fd3ff;
   --horizon: #dcf2ff;
-  --skyline: #b9e2fb;
   --pavement: #d9d2c5;
-  --kerb: #b5ac9c;
   --paper: #ffffff;
   --ink: #12233d;
   --soft: #4a5a70;
   --line: #cfd6de;
   --accent: #ff6a3d;
-  --glass: #fff3d1;
-  --shade: rgb(18 35 61 / 0.14);
+  --glass: #ffe6a3;
   /* The same by day and by night: text on the accent, and the footer. */
   --coal: #12233d;
 }
@@ -24,17 +21,14 @@
   :root {
     --sky: #12304f;
     --horizon: #2f6288;
-    --skyline: #1f4a6d;
-    --pavement: #4a5260;
-    --kerb: #343b47;
-    --paper: #101a28;
+      --pavement: #4a5260;
+      --paper: #101a28;
     --ink: #f0f5fb;
     --soft: #b3c0cf;
     --line: #36465a;
     --accent: #f4673b;
     --glass: #ffe39a;
-    --shade: rgb(8 18 34 / 0.34);
-    --coal: #0b1624;
+      --coal: #0b1624;
   }
 }
 
@@ -97,9 +91,7 @@ body {
   z-index: -2;
   top: 0;
   bottom: 26px;
-  background:
-    url("/skyline-day.svg") center bottom / 720px auto repeat-x,
-    linear-gradient(var(--sky), var(--horizon));
+  background: linear-gradient(var(--sky), var(--horizon));
 }
 
 .street > li .shopfront::after {
@@ -107,13 +99,6 @@ body {
   bottom: 0;
   height: 26px;
   background: var(--pavement);
-  border-bottom: 7px solid var(--kerb);
-}
-
-@media (prefers-color-scheme: dark) {
-  .street > li .shopfront::before {
-    background-image: url("/skyline-night.svg"), linear-gradient(var(--sky), var(--horizon));
-  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {

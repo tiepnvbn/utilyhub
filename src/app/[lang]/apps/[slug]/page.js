@@ -63,7 +63,7 @@ export default async function AppPage({ params }) {
           </div>
         </div>
       </div>
-      <div className="h-[26px] border-b-[7px] border-[var(--kerb)] bg-[var(--pavement)]" />
+      <div className="h-[26px] bg-[var(--pavement)]" />
 
       <div className="gutter grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1fr_minmax(0,440px)] md:gap-12">
         <section>
