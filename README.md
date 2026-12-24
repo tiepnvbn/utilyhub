@@ -26,6 +26,10 @@ The site is in English and Vietnamese. English has no prefix (`/apps/onlinecount
 
 Texts are in `src/messages/`, and each app's texts are in `src/apps.js`. To add a language, follow the note in `src/i18n.js`.
 
+## Visitor count
+
+The footer shows the online count from [OnlineCount](https://onlinecount.vercel.app). The hub's site key is `ONLINECOUNT_SITE_KEY` in `src/site.js`; while it is empty, no count is shown.
+
 ## Look
 
 Colours are in `src/app/globals.css`, with a day set and a night set that follows the visitor's device. The logo is `src/components/Logo.js`. If it changes, update `src/app/icon.svg`, the PNG and ICO icons, and `public/og-*.png` to match.
