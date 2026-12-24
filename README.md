@@ -9,7 +9,8 @@ Needs Node.js 20.9 or later.
 - `npm run dev`: run the site at http://localhost:3000
 - `npm test`: run the tests
 - `npm run lint`: check the code
-- `npm run build`: write the finished site to `out/`
+- `npm run build`: build the site for production
+- `npm start`: serve that build at http://localhost:3000
 
 ## Add an app
 
@@ -21,4 +22,4 @@ Create `src/app/<tool-name>/page.js`, then add a link in `src/app/layout.js` and
 
 ## Deployment
 
-The site is a static export, so any static host can serve `out/`. Netlify reads its settings from `netlify.toml`. Vercel detects Next.js without extra settings. The public address is set in `src/site.js`.
+The site is deployed on Vercel, which detects Next.js without extra settings. Canonical links and the sitemap use the project's domain on Vercel, so redeploy after changing the domain.
