@@ -4,3 +4,7 @@
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'utilyhub.com';
 
 export const SITE_URL = `https://${host}`;
+
+export const CONTACT_EMAIL = 'tiepnvbn@gmail.com';
+
+export const ADD_APP_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Add my app to UtilyHub')}`;

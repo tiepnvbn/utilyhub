@@ -1,51 +1,80 @@
 import Link from 'next/link';
 import apps from '../apps';
+import { ADD_APP_URL } from '../site';
+import PasswordGenerator from '../components/PasswordGenerator';
+import Shop, { EmptyPlot } from '../components/Shop';
 
 export const metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
-      <p className="mx-auto max-w-xl text-center">
-        Welcome to UtilyHub! Explore our tools to enhance productivity.
-      </p>
-      <h1 className="mb-4 mt-10 text-left text-2xl font-bold">Apps</h1>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <main className="overflow-x-clip">
+      <div className="bg-sky">
+        <div className="gutter pb-6 pt-8 sm:pt-12">
+          <h1 className="text-balance font-sign text-[34px] leading-[1.1] sm:text-5xl">
+            Free apps, games and small tools
+          </h1>
+          <p className="mt-4 max-w-xl text-lg">Pick a shop to open the app.</p>
+        </div>
+      </div>
+
+      <ul id="apps" className="street gutter grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
         {apps.map((app) => (
-          <li
-            key={app.slug}
-            className="relative flex h-full flex-col rounded-xl border border-gray-200 bg-white p-5 text-left text-gray-800 shadow-sm transition hover:border-sky-500 hover:shadow-md"
-          >
-            <span className="text-3xl" aria-hidden="true">{app.icon}</span>
-            <h2 className="mb-0 mt-3 text-left text-lg font-semibold">
-              {/* The ::after layer makes the whole card open the app. */}
+          <li key={app.slug} className="flex flex-col">
+            <div className="shopfront">
+              <Shop app={app}>
+                <h2>{app.name}</h2>
+              </Shop>
               <a
                 href={app.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="after:absolute after:inset-0 after:rounded-xl"
-              >
-                {app.name}
-              </a>
-            </h2>
-            <p className="mt-1 flex-1 text-sm text-gray-600">{app.description}</p>
-            <span className="mt-4 flex flex-wrap items-center gap-2">
-              {app.tags.map((tag) => (
-                <span key={tag} className="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-700">
-                  {tag}
-                </span>
-              ))}
+                aria-label={app.name}
+                className="absolute inset-0"
+              />
+            </div>
+            <div className="flex flex-1 flex-col pb-10 pt-5">
+              <p className="text-sm font-semibold text-soft">{app.tags.join(', ')}</p>
+              <p className="mt-1">{app.description}</p>
               <Link
                 href={`/apps/${app.slug}`}
                 aria-label={`About ${app.name}`}
-                className="relative z-10 ml-auto text-sm font-medium text-sky-700 hover:underline"
+                className="mt-auto inline-flex min-h-[44px] items-center self-start font-semibold underline decoration-2 underline-offset-4 hover:decoration-accent"
               >
                 Details
               </Link>
-            </span>
+            </div>
           </li>
         ))}
+        <li className="flex flex-col">
+          <div className="shopfront">
+            <EmptyPlot>
+              <h2>Your app here</h2>
+            </EmptyPlot>
+          </div>
+          <div className="flex flex-1 flex-col pb-10 pt-5">
+            <p>Made something useful or fun? Send a link and it can open here next.</p>
+            <a
+              href={ADD_APP_URL}
+              className="mt-auto inline-flex min-h-[44px] items-center self-start font-semibold underline decoration-2 underline-offset-4 hover:decoration-accent"
+            >
+              Add your app
+            </a>
+          </div>
+        </li>
       </ul>
+
+      <section className="bg-accent text-coal">
+        <div className="gutter grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-2">
+          <div>
+            <h2 className="font-sign text-3xl leading-tight sm:text-4xl">Need a password?</h2>
+            <p className="mt-3 max-w-md text-lg">
+              Choose the length and characters. It is made in your browser and never sent anywhere.
+            </p>
+          </div>
+          <PasswordGenerator />
+        </div>
+      </section>
     </main>
   );
 }

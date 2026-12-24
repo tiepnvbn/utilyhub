@@ -1,10 +1,14 @@
 // Apps listed on the home page. To add one, append an entry here: it gets a
-// card on the home page and its own page at /apps/<slug>.
+// shop on the home page and its own page at /apps/<slug>.
+// `color` paints the shop and the app's button, and `onColor` is the text on it.
+// The drawing in the shop window is in src/components/scenes.js; an app without
+// one shows its first letter.
 const apps = [
   {
     slug: 'little-world',
     name: 'Little World',
-    icon: '🧸',
+    color: '#ffbd17',
+    onColor: '#12233d',
     url: 'https://little-world-tau.vercel.app/',
     description:
       'Safe, ad-free learning games for children aged 2 to 5: colour matching, vocabulary cards, emotions and a sticker album. In Vietnamese.',
@@ -20,7 +24,8 @@ const apps = [
   {
     slug: 'onlinecount',
     name: 'OnlineCount',
-    icon: '📊',
+    color: '#0b7a45',
+    onColor: '#ffffff',
     url: 'https://onlinecount.vercel.app/',
     description:
       'A live visitor counter for any website. Paste one line of script to show who is online now and your total visits.',
@@ -34,7 +39,8 @@ const apps = [
   {
     slug: 'board-games',
     name: 'Board Games',
-    icon: '♟️',
+    color: '#b3282d',
+    onColor: '#ffffff',
     // This address redirects to utilyhub.com while that domain is assigned to
     // the game. Remove that redirect in Vercel before the hub takes the domain
     // back, otherwise this link will lead to the hub itself.
