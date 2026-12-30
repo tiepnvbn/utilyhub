@@ -10,7 +10,7 @@ const apps = [
     name: 'Little World',
     color: '#ffbd17',
     onColor: '#12233d',
-    url: 'https://little-world-tau.vercel.app/',
+    url: 'https://littleworld.utilyhub.com/',
     text: {
       en: {
         description:
