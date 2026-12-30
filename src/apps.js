@@ -72,6 +72,9 @@ const apps = [
     name: 'Board Games',
     color: '#b3282d',
     onColor: '#ffffff',
+    // This address redirects to utilyhub.com while that domain is assigned to
+    // the game. Remove that redirect in Vercel before the hub takes the domain
+    // back, otherwise this link will lead to the hub itself.
     url: 'https://xiangqi-app-plum.vercel.app/',
     text: {
       en: {
